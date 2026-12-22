@@ -1,20 +1,50 @@
-/* TODO: Customize the colors and typography for your audience and brand. */
+/* Pink theme */
 :root {
   font: 16px/1.5 system-ui, sans-serif;
-  color: #2b2140;
-  background: #f7f4fb;
+  color: #8f1a57;
+  background: #ffe3f1;
 }
 body { margin: 0; padding: 1rem; }
 main { max-width: 44rem; margin: 3rem auto; }
-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; }
-h1 { margin: 0; font-size: clamp(1.6rem, 5vw, 2.3rem); }
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  flex-wrap: wrap;
+  border-bottom: 5px solid;
+  border-image: linear-gradient(90deg,#e40303,#ff8c00,#ffed00,#008026,#24408e,#732982) 1;
+  padding-bottom: .6rem;
+}
+h1 { margin: 0; font-size: clamp(1.6rem, 5vw, 2.3rem); color: #b80f62; }
 header p { margin: .25rem 0; }
-#status { min-height: 1.5em; color: #5b4a7a; }
-article { border: 1px solid #dcd2ee; background: white; padding: .7rem .9rem; margin: .6rem 0; white-space: pre-wrap; overflow-wrap: anywhere; }
-article.user { background: #ece4fa; }
+#status { min-height: 1.5em; color: #8a2456; }
+article {
+  border: 1px solid #f3a6cf;
+  background: #fff8fc;
+  padding: .7rem .9rem;
+  margin: .6rem 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+article.user { background: #ffd1e8; }
 form { display: grid; gap: .5rem; margin-top: 1.2rem; }
 textarea, button { font: inherit; }
-textarea { padding: .6rem; border: 1px solid #7a62a8; border-radius: .3rem; }
-button { width: fit-content; padding: .45rem .8rem; border: 0; border-radius: .3rem; background: #5b2a86; color: white; cursor: pointer; }
+textarea {
+  padding: .6rem;
+  border: 1px solid #c2337a;
+  border-radius: .3rem;
+  background: #fff8fc;
+  color: inherit;
+}
+button {
+  width: fit-content;
+  padding: .45rem .8rem;
+  border: 0;
+  border-radius: .3rem;
+  background: #b80f62;
+  color: white;
+  cursor: pointer;
+}
+button:hover:not(:disabled) { background: #920a4d; }
 button:disabled { opacity: .55; cursor: default; }
-header { border-bottom: 5px solid; border-image: linear-gradient(90deg,#e40303,#ff8c00,#ffed00,#008026,#24408e,#732982) 1; padding-bottom: .6rem; }
