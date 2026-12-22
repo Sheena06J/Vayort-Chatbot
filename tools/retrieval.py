@@ -17,9 +17,16 @@ STOP = set("a an and are as at be by can do does for from how i in is it me my o
 
 
 def words(text):
-    found = re.findall(r"\w+", text.lower())
-    return [w[:-1] if len(w) > 3 and w.endswith("s") else w for w in found if w not in STOP]
-
+    out = []
+    for w in re.findall(r"\w+", text.lower()):
+        if w in STOP:
+            continue
+        for end in ("ing", "ed", "es", "s"):
+            if w.endswith(end) and len(w) - len(end) >= 4:
+                w = w[:-len(end)]
+                break
+        out.append(w)
+    return out
 
 def split(text, size=800):
     part = ""

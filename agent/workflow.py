@@ -8,6 +8,7 @@ from langgraph.graph import END, START, StateGraph
 from pydantic import ValidationError
 
 from agent.controller import choose
+from agent.guardrails import check_input, check_output
 from tools.registry import TOOLS
 
 MAX_DECISIONS = 4
@@ -72,6 +73,9 @@ graph = builder.compile()
 
 
 def reply(query, history):
+    blocked = check_input(query)
+    if blocked:  # hard guardrail: no model call, no tool
+        return {"answer": blocked, "tools": []}
     result = graph.invoke({
         "query": query,
         "history": history,
@@ -80,4 +84,4 @@ def reply(query, history):
         "steps": 0,
         "answer": "",
     })
-    return {"answer": result["answer"][:4000], "tools": [item["tool"] for item in result["observations"]]}
+    return {"answer": check_output(result["answer"])[:4000], "tools": [item["tool"] for item in result["observations"]]}
